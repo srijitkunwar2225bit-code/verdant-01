@@ -3,6 +3,7 @@ window.addEventListener('load', function () {
         window.scrollTo(0, 0);
         history.replaceState(null, '', window.location.pathname);
     }
+    var FORMSPREE_ID = 'mreolaeg';
     var fy = document.getElementById('footerYear');
     if (fy) fy.textContent = new Date().getFullYear();
 
@@ -41,13 +42,16 @@ if (hamburger) {
     });
 }
 
+// Close mobile menu when a link is clicked
 document.querySelectorAll('.nav-link').forEach(function (link) {
     link.addEventListener('click', function (e) {
         var href = this.getAttribute('href');
         if (href && href.startsWith('#')) {
             e.preventDefault();
+            // Close mobile menu
             if (hamburger) hamburger.classList.remove('hamburger-open');
             if (mobileMenu) mobileMenu.classList.add('hidden');
+            // Smooth scroll
             var target = document.querySelector(href);
             if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -154,19 +158,23 @@ if (contactForm) {
         submitBtn.textContent = '⏳ Sending...';
         submitBtn.disabled = true;
 
-        var formData = new FormData(contactForm);
-        formData.append('form-name', 'contact');
+        var formData = new FormData();
+        formData.append('name',    name);
+        formData.append('email',   email);
+        formData.append('subject', subject);
+        formData.append('message', message);
 
         try {
-           var response = await fetch(window.location.href, { method: 'POST', body: formData });
-            if (response.ok) {
+            var response = await fetch('mail.php', { method: 'POST', body: formData });
+            var data     = await response.json();
+            if (data.success) {
                 showSuccessToast(name);
                 contactForm.reset();
             } else {
                 showNotice('❌ Something went wrong. Please try again.', 'error');
             }
         } catch (err) {
-            showNotice('❌ Could not connect. Please try again.', 'error');
+           showNotice('❌ Could not connect to server. Make sure XAMPP is running.', 'error');
         } finally {
             submitBtn.textContent = 'Send Message ✉️';
             submitBtn.disabled = false;
@@ -221,9 +229,9 @@ function showSuccessToast(name) {
     }, 4000);
 }
 
-var overlay       = document.getElementById('modalOverlay');
+var overlay      = document.getElementById('modalOverlay');
 var modalCloseBtn = document.getElementById('modalClose');
-var modalContent  = document.getElementById('modalContent');
+var modalContent = document.getElementById('modalContent');
 
 function showModal(html) {
     if (!overlay || !modalContent) return;
@@ -344,5 +352,4 @@ function showNotice(msg, type) {
         setTimeout(function () { if (box.parentNode) box.remove(); }, 300);
     }, 3500);
 }
-
 window.scrollToSection = scrollToSection;
