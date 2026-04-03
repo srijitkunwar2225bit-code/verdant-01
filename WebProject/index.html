@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdant Musical - The Garden of Your Music</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white text-gray-800">
+
+    <div id="scrollProgress" class="scroll-progress-bar"></div>
+
+    <div id="modalOverlay" class="modal-overlay">
+        <div class="modal-box">
+            <button id="modalClose" class="modal-close">✕</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur shadow-sm" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+
+                <div class="flex items-center gap-2">
+                  <img src="images/logo.png" alt="Verdant Musical" class="h-10 w-auto object-contain">
+                    <span class="text-xl font-bold text-gray-900 font-display">
+                        Verdant <span class="text-purple-600">Musical</span>
+                    </span>
+                </div>
+
+                <ul class="hidden md:flex items-center gap-8">
+                    <li><a href="#home"         class="nav-link">Home</a></li>
+                    <li><a href="#services"     class="nav-link">Services</a></li>
+                    <li><a href="#about"        class="nav-link">About</a></li>
+                    <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                    <li><a href="#contact"      class="nav-link">Contact</a></li>
+                </ul>
+
+                <a href="#contact" class="hidden md:block bg-purple-600 hover:bg-purple-700 text-white px-5 py-2 rounded-full font-semibold transition-colors text-sm">
+                    Get Started
+                </a>
+
+                <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+
+            <div id="mobileMenu" class="hidden md:hidden pb-4">
+                <ul class="flex flex-col gap-1 pt-2 border-t border-gray-100">
+                    <li><a href="#home"         class="nav-link block py-2">Home</a></li>
+                    <li><a href="#services"     class="nav-link block py-2">Services</a></li>
+                    <li><a href="#about"        class="nav-link block py-2">About</a></li>
+                    <li><a href="#testimonials" class="nav-link block py-2">Testimonials</a></li>
+                    <li><a href="#contact"      class="nav-link block py-2">Contact</a></li>
+                    <li class="pt-2">
+                        <a href="#contact" class="block text-center bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full font-semibold transition-colors">
+                            Get Started
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <section id="home" class="hero-section min-h-screen flex items-center justify-center pt-16">
+        <!-- Dark overlay for readability over background image -->
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center py-20">
+            <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full mb-6 tracking-widest scroll-reveal">
+                ● WORSHIP • MUSIC • COMMUNITY
+            </div>
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-bold text-gray-900 leading-tight mb-6 scroll-reveal font-display">
+                The Garden of <span class="highlight">Your Music</span>
+            </h1>
+            <blockquote class="text-base sm:text-lg lg:text-xl text-gray-600 italic max-w-2xl mx-auto mb-3 leading-relaxed scroll-reveal">
+                "Yet a time is coming and has now come when the true worshipers will worship the Father in the Spirit and in truth, for they are the kind of worshipers the Father seeks."
+            </blockquote>
+            <p class="text-purple-600 font-semibold mb-10 scroll-reveal">— John 4:23</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-reveal">
+                <a href="#contact" class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-3 rounded-full font-semibold text-base sm:text-lg transition-colors shadow-lg">
+                    Join the Community
+                </a>
+                <a href="#services" class="border-2 border-purple-600 text-purple-600 hover:bg-purple-600 hover:text-white px-8 py-3 rounded-full font-semibold text-base sm:text-lg transition-all">
+                    Explore Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 scroll-reveal">
+                <p class="text-purple-600 font-semibold tracking-widest text-sm mb-2">WHAT WE OFFER</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 font-display">
+                    Our <span class="highlight">Services</span>
+                </h2>
+                <p class="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">
+                    Everything you need to grow your musical gifts and serve your community through worship.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="service-card scroll-reveal-left bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-100 rounded-2xl p-6 sm:p-8 cursor-pointer" data-service="1">
+                    <div class="text-5xl mb-4">🎸</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Musical Gear</h3>
+                    <p class="text-gray-600 leading-relaxed">From guitars to keyboards and sound equipment, we provide quality instruments and gear to elevate your worship experience.</p>
+                </div>
+                <div class="service-card scroll-reveal bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-100 rounded-2xl p-6 sm:p-8 cursor-pointer" data-service="2">
+                    <div class="text-5xl mb-4">🎓</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Workshops & Lessons</h3>
+                    <p class="text-gray-600 leading-relaxed">Learn from experienced musicians through hands-on workshops and personalized lessons designed for every skill level.</p>
+                </div>
+                <div class="service-card scroll-reveal-right bg-gradient-to-br from-purple-50 to-indigo-50 border border-purple-100 rounded-2xl p-6 sm:p-8 cursor-pointer sm:col-span-2 lg:col-span-1" data-service="3">
+                    <div class="text-5xl mb-4">🎤</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Worship Training</h3>
+                    <p class="text-gray-600 leading-relaxed">Develop your calling as a worship leader with spiritual mentorship, vocal coaching, and stage presence training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-16 sm:py-20 lg:py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
+
+                <div class="w-full lg:w-1/2 scroll-reveal-left">
+                    <p class="text-purple-600 font-semibold tracking-widest text-sm mb-2">ABOUT US</p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 font-display">
+                        Cultivating <span class="highlight">Worship</span> Through Music
+                    </h2>
+                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-4">
+                        Eden Musical Service was born from a simple belief: every voice and every instrument can become a vessel for praise. We are a faith-driven community dedicated to equipping worshipers with the tools, training, and fellowship they need to glorify God through music.
+                    </p>
+                    <p class="text-gray-600 text-base sm:text-lg leading-relaxed mb-8">
+                        Whether you're a seasoned musician or just beginning your musical journey, we welcome you to plant your roots in the Garden and grow alongside brothers and sisters who share your passion for Spirit-filled worship.
+                    </p>
+                    <button onclick="showAbout()" class="btn-primary">
+                        Learn More
+                    </button>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="w-full lg:w-1/2 grid grid-cols-2 gap-4 sm:gap-6 scroll-reveal-right">
+                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-md cursor-pointer" data-target="500" data-suffix="+">
+                        <div class="text-3xl mb-2">👥</div>
+                        <div class="stat-number text-3xl sm:text-4xl font-bold text-purple-600">0</div>
+                        <div class="stat-label text-gray-500 text-sm mt-1 font-medium">Community Members</div>
+                    </div>
+                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-md cursor-pointer" data-target="1200" data-suffix="+">
+                        <div class="text-3xl mb-2">🎵</div>
+                        <div class="stat-number text-3xl sm:text-4xl font-bold text-purple-600">0</div>
+                        <div class="stat-label text-gray-500 text-sm mt-1 font-medium">Worship Sessions</div>
+                    </div>
+                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-md cursor-pointer" data-target="10" data-suffix="+">
+                        <div class="text-3xl mb-2">⭐</div>
+                        <div class="stat-number text-3xl sm:text-4xl font-bold text-purple-600">0</div>
+                        <div class="stat-label text-gray-500 text-sm mt-1 font-medium">Years of Service</div>
+                    </div>
+                    <div class="stat-card bg-white rounded-2xl p-6 text-center shadow-md cursor-pointer" data-target="50" data-suffix="+">
+                        <div class="text-3xl mb-2">❤️</div>
+                        <div class="stat-number text-3xl sm:text-4xl font-bold text-purple-600">0</div>
+                        <div class="stat-label text-gray-500 text-sm mt-1 font-medium">Churches Served</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-16 sm:py-20 lg:py-24 bg-gradient-to-br from-purple-600 to-indigo-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 scroll-reveal">
+                <p class="text-purple-200 font-semibold tracking-widest text-sm mb-2">TESTIMONIALS</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 font-display">
+                    Voices from the <span class="text-yellow-300">Garden</span>
+                </h2>
+                <p class="text-purple-200 text-base sm:text-lg max-w-2xl mx-auto">
+                    Hear from those whose lives have been touched through worship and community.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <div class="testimonial-card bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 sm:p-8 scroll-reveal-left">
+                    <div class="text-5xl text-yellow-300 font-serif leading-none mb-4">"</div>
+                    <p class="text-white/90 leading-relaxed mb-6">
+                        Eden Musical Service transformed our church's worship. The training and community are unmatched — every Sunday feels like a taste of heaven.
+                    </p>
+                    <div>
+                        <h4 class="font-bold text-white">Pastor M.B Rai</h4>
+                        <p class="text-purple-200 text-sm">Lead Pastor, Biratmode Baptist Church</p>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 sm:p-8 scroll-reveal">
+                    <div class="text-5xl text-yellow-300 font-serif leading-none mb-4">"</div>
+                    <p class="text-white/90 leading-relaxed mb-6">
+                        I started as a beginner guitarist and now lead worship confidently. The mentors here don't just teach music, they nurture your calling.
+                    </p>
+                    <div>
+                        <h4 class="font-bold text-white">Abhishek Khawas</h4>
+                        <p class="text-purple-200 text-sm">Worship Leader</p>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 sm:p-8 scroll-reveal-right md:col-span-2 lg:col-span-1">
+                    <div class="text-5xl text-yellow-300 font-serif leading-none mb-4">"</div>
+                    <p class="text-white/90 leading-relaxed mb-6">
+                        The workshops opened my eyes to what Spirit-led worship truly means. This community is a blessing to every musician who walks through the door.
+                    </p>
+                    <div>
+                        <h4 class="font-bold text-white">Theo YoungHang</h4>
+                        <p class="text-purple-200 text-sm">Choir Director</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 sm:mb-16 scroll-reveal">
+                <p class="text-purple-600 font-semibold tracking-widest text-sm mb-2">CONTACT</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4 font-display">
+                    Get in <span class="highlight">Touch</span>
+                </h2>
+                <p class="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">
+                    Ready to grow your gift? Reach out and let's walk this journey together.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-10 lg:gap-16">
+             
+                <div class="w-full lg:w-2/5 flex flex-col gap-6 scroll-reveal-left">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl w-12 shrink-0">📧</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Email</h4>
+                            <p class="text-gray-600">hello@verdantmusical.com</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl w-12 shrink-0">📞</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Phone</h4>
+                            <p class="text-gray-600">+977 9824044567</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl w-12 shrink-0">📍</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900 mb-1">Location</h4>
+                            <p class="text-gray-600">Bhadrapur Road, Biratmode, Nepal</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contactForm" name="contact" method="POST" data-netlify="true" class="w-full lg:w-3/5 flex flex-col gap-4 scroll-reveal-right" novalidate>
+                    <input type="hidden" name="form-name" value="contact" />
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text"  id="name"    name="name"    placeholder="Your Name"  required class="form-input">
+                        <input type="email" id="email"   name="email"   placeholder="Your Email" required class="form-input">
+                    </div>
+                    <input type="text" id="subject" name="subject" placeholder="Subject" required class="form-input">
+                    <textarea id="message" name="message" placeholder="Your Message" rows="5" required class="form-input resize-none"></textarea>
+                    <button type="submit" class="btn-primary self-start">
+                        Send Message ✉️
+                    </button>
+                </form>
+                
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2">
+                   <img src="images/logo.png" alt="Verdant Musical" class="h-8 w-auto object-contain brightness-0 invert">
+                    <span class="text-xl font-bold font-display">Verdant <span class="text-purple-400">Musical</span></span>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6">
+                    <a href="#services"     class="text-gray-400 hover:text-purple-400 transition-colors text-sm">Services</a>
+                    <a href="#about"        class="text-gray-400 hover:text-purple-400 transition-colors text-sm">About</a>
+                    <a href="#testimonials" class="text-gray-400 hover:text-purple-400 transition-colors text-sm">Testimonials</a>
+                    <a href="#contact"      class="text-gray-400 hover:text-purple-400 transition-colors text-sm">Contact</a>
+                </div>
+                <p class="text-gray-500 text-sm">Made with ❤️ © <span id="footerYear"></span> Verdant Musical</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
