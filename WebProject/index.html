@@ -259,19 +259,17 @@
                     </div>
                 </div>
 
-                <form id="contactForm" name="contact" method="POST" data-netlify="true" class="w-full lg:w-3/5 flex flex-col gap-4 scroll-reveal-right" novalidate>
-                    <input type="hidden" name="form-name" value="contact" />
+                <form id="contactForm" class="w-full lg:w-3/5 flex flex-col gap-4 scroll-reveal-right" novalidate>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input type="text"  id="name"    name="name"    placeholder="Your Name"  required class="form-input">
-                        <input type="email" id="email"   name="email"   placeholder="Your Email" required class="form-input">
+                        <input type="text"  id="name"    placeholder="Your Name"  required class="form-input">
+                        <input type="email" id="email"   placeholder="Your Email" required class="form-input">
                     </div>
-                    <input type="text" id="subject" name="subject" placeholder="Subject" required class="form-input">
-                    <textarea id="message" name="message" placeholder="Your Message" rows="5" required class="form-input resize-none"></textarea>
+                    <input type="text" id="subject" placeholder="Subject" required class="form-input">
+                    <textarea id="message" placeholder="Your Message" rows="5" required class="form-input resize-none"></textarea>
                     <button type="submit" class="btn-primary self-start">
                         Send Message ✉️
                     </button>
                 </form>
-                
             </div>
         </div>
     </section>
